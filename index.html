@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yashodhar | Premium Animated Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+</head>
+<body data-barba="wrapper">
+    <div class="load-container">
+        <div class="loading-screen"></div>
+    </div>
+
+    <main data-barba="container" data-barba-namespace="home">
+        <nav>
+            <div class="logo">YASHODHAR</div>
+            <div class="nav-links">
+                <a href="#hero">Hero</a>
+                <a href="#about">About</a>
+                <a href="#work">Work</a>
+            </div>
+        </nav>
+
+        <section id="hero" class="hero">
+            <div class="hero-content">
+                <h1 class="name-reveal">Yashodhar</h1>
+                <p class="hero-sub">Creative Developer & Designer</p>
+            </div>
+            <canvas id="scroll-canvas"></canvas>
+            <div class="indicator">
+                <span>SCROLL TO EXPLORE</span>
+                <div class="line"></div>
+            </div>
+        </section>
+
+        <section id="about" class="about">
+            <div class="container">
+                <div class="glass-card">
+                    <h2>Innovation in Motion</h2>
+                    <p>Blending advanced animations with immersive 3D experiences to create unforgettable digital journeys.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="three-container">
+            <!-- Three.js will inject canvas here -->
+            <div class="three-overlay">
+                <h3>Interactive 3D</h3>
+                <p>Modern web technologies at their finest.</p>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2024 Yashodhar. Built with GSAP, Barba, and Three.js.</p>
+        </footer>
+    </main>
+
+    <!-- Libs -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/@barba/core"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+    
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+:root {
+    --bg: #0d0d0d;
+    --accent: #9f5cf7;
+    --text: #ffffff;
+    --text-dim: #a0a0a0;
+    --glass: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+h1, h2, h3, .logo {
+    font-family: 'Syne', sans-serif;
+    text-transform: uppercase;
+    font-weight: 800;
+}
+
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 2rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    mix-blend-mode: difference;
+}
+
+.logo {
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+}
+
+.nav-links a {
+    color: var(--text);
+    text-decoration: none;
+    margin-left: 2rem;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    opacity: 0.7;
+    transition: opacity 0.3s;
+}
+
+.nav-links a:hover {
+    opacity: 1;
+}
+
+/* Sections */
+section {
+    position: relative;
+    min-height: 100vh;
+    padding: 10vh 5%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Hero Section with Canvas */
+.hero {
+    height: 600vh; /* Much longer scroll for "long page" */
+    align-items: flex-start;
+    padding-top: 30vh;
+}
+
+.hero-content {
+    position: sticky;
+    top: 40vh; /* Moved down a bit */
+    z-index: 10;
+    pointer-events: none;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.name-reveal {
+    font-size: clamp(1.5rem, 8vw, 6rem); /* Reduced further for safety */
+    line-height: 1;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, #fff 0%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    opacity: 0;
+    transform: translateY(100px);
+    text-align: center;
+}
+
+.hero-sub {
+    font-size: 1.2rem;
+    color: var(--text-dim);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    opacity: 0;
+}
+
+#scroll-canvas {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    z-index: 0;
+    opacity: 0.6;
+}
+
+/* Scroll Indicator */
+.indicator {
+    position: absolute;
+    bottom: 5vh;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    opacity: 0.5;
+}
+
+.indicator span {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+}
+
+.indicator .line {
+    width: 2px;
+    height: 60px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+}
+
+/* About Section */
+.about {
+    z-index: 20;
+    background: var(--bg);
+}
+
+.glass-card {
+    background: var(--glass);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    padding: 4rem;
+    border-radius: 2rem;
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.glass-card h2 {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Three.js Container */
+#three-container {
+    height: 150vh;
+    background: #000;
+}
+
+.three-overlay {
+    position: sticky;
+    top: 50%;
+    left: 10%;
+    transform: translateY(-50%);
+    z-index: 10;
+    max-width: 400px;
+}
+
+.three-overlay h3 {
+    font-size: 3rem;
+    color: var(--accent);
+}
+
+/* Footer */
+footer {
+    padding: 4rem 5%;
+    text-align: center;
+    border-top: 1px solid var(--glass-border);
+    color: var(--text-dim);
+    font-size: 0.8rem;
+}
+
+/* Loading Screen */
+.load-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999;
+    pointer-events: none;
+}
+
+.loading-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--accent);
+    transform: scaleY(0);
+    transform-origin: bottom;
+}
+
+/* Base Barba transition */
+.barba-container {
+    opacity: 1;
+}
